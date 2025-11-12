@@ -1,16 +1,16 @@
-export const empleados =[
+export const pais =[
 
     {
         "id":1,
-        "nombre": "Juan"
+        "nombre": "España"
     },
     {
         "id":2,
-        "nombre": "Edu"
+        "nombre": "Portugal"
     },
     {
         "id":3,
-        "nombre": "Laura"
+        "nombre": "Francia"
     }
 ]
 

@@ -1,6 +1,3 @@
-import { empleados, salario } from "../public/data/info.js"
-import { getEmpleado } from "./services/getEmpleadoService.js"
-import { getSalario } from "./services/getSalarioService.js"
 
 const btn = document.getElementById("userNumber")
 const salida=document.getElementById("usuarios")
@@ -20,15 +17,12 @@ function getIdFromButton(){
 }
 
 //Ejercicio 1
-async function findEmpleado(id) {
-    console.log('------------------------------')
-    console.log('LLamada a la funcion FIND EMPLEADO')
-    console.log('------------------------------')
+async function mostrarPaisAsync(id) {
 
     try{
-        const empleado=await getEmpleado(id)
-        console.log(empleado,'empleado')
-        salida.textContent=`El empleado buscado es : ${empleado}`
+        const pais=await getPais(id)
+        console.log(pais,'pais')
+        salida.textContent=`El pais buscado es : ${pais}`
 
     }catch(error){
         console.log(error,"ERROR")
@@ -37,53 +31,11 @@ async function findEmpleado(id) {
 }
 
 btn.addEventListener("click",()=>{
-    console.log('------------------------------')
-    console.log('LLamada a la funcion ADD EVENT LISTENER')
-    console.log('------------------------------')
 
     try{
         const id=getIdFromButton()
-        findEmpleado(id)
+        mostrarPaisAsync(id)
     }catch(error){
         salida.textContent=error.message
     }
 })
-
-function findEmpleado(id){
-    console.log('------------------------------')
-    console.log('LLamada a la funcion FIND EMPLEADO')
-    console.log('------------------------------')
-    getEmpleado(id)
-        .then((empleado)=>{
-            console.log("PROMISE RESOLVE, PASO POR EL THEN")
-            console.log(empleado,'empleado')
-            salida.textContent=`El empleado busdo es : ${empleado}`
-        })
-        .catch((error)=>{
-            console.log("PROMISE REJECT, PASO POR EL CATCH")
-            console.log(error,"error")
-            salida.textContent=error
-        })
-}
-
-
-function findEmpleado(id){
-    console.log('------------------------------')
-    console.log('LLamada a la funcion GET ID FROM BUTTON')
-    console.log('------------------------------')
-    
-    Promise.all([getEmpleado(id),getSalario(id)])
-        .then(([empleado,salario])=>{
-            console.log('PROMISE RESOLVE, PASO POR EL THEN')
-            console.log(empleado,'empleado')
-            console.log(salario,'salario')
-            const p= document.createElement('p')
-            p.textContent=`El empleado buscado es: ${empleado} con salario: ${salario}`
-            salida.replaceChild(p)
-        })
-        .catch((err)=>{
-            console.log('PROMISE REJECT , PASO POR EL CATCH')
-            console.log(err,'err')
-            salida.textContent=err
-        })
-}
