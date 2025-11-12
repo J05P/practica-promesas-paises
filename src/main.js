@@ -16,18 +16,20 @@ function getIdFromButton(){
     return id
 }
 
-//Ejercicio 1
-async function mostrarPaisAsync(id) {
+//Ejercicio 2
+function mostrarPaisThen(id){
 
-    try{
-        const pais=await getPais(id)
-        console.log(pais,'pais')
-        salida.textContent=`El pais buscado es : ${pais}`
-
-    }catch(error){
-        console.log(error,"ERROR")
-        salida.textContent=error
-    }
+    getPais(id)
+        .then((pais)=>{
+            console.log("PROMISE RESOLVE, PASO POR EL THEN")
+            console.log(pais,'pais')
+            salida.textContent=`El pais busdo es : ${pais}`
+        })
+        .catch((error)=>{
+            console.log("PROMISE REJECT, PASO POR EL CATCH")
+            console.log(error,"error")
+            salida.textContent=error
+        })
 }
 
 btn.addEventListener("click",()=>{

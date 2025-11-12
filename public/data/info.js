@@ -14,17 +14,17 @@ export const pais =[
     }
 ]
 
-export const salario=[
+export const region=[
     {
         "id":1,
-        "salario":1000
+        "nombre":"Europa"
     },
     {
         "id":1,
-        "salario":2000
+        "nombre":"Europa"
     },
     {
         "id":1,
-        "salario":3000
+        "nombre":"Europa"
     }
 ]
